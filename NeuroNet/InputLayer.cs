@@ -58,8 +58,23 @@ namespace PI_32_2_konevtsov.NeuroNet
         // перетасовка строк массива методом Фишера-Йетса. Fisher-Yates method.
         public void Shuffling_Array_Rows(double[,] arr)
         {
-            //дома дописать код
+            Random rnd = new Random();
+            int rows = arr.GetLength(0);
+            int cols = arr.GetLength(1);
+
+            for (int i = rows - 1; i > 0; i--)
+            {
+                int j = rnd.Next(i + 1); // случайный индекс от 0 до i
+                                         // обмен строк i и j
+                for (int k = 0; k < cols; k++)
+                {
+                    double tmp = arr[i, k];
+                    arr[i, k] = arr[j, k];
+                    arr[j, k] = tmp;
+                }
+            }
         }
+
 
     }
 }

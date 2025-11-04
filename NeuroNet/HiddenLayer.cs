@@ -19,8 +19,32 @@ namespace PI_32_2_konevtsov.NeuroNet
         //обратный проход
         public override double[] BackwardPass(double[] gr_sums)
         {
+
             double[] gr_sum = new double[numofprevneurons];
+
+            for (int i = 0; i < neurons.Length; i++)
+            {
+                Neuron neuron = neurons[i];
+                double delta = neuron.Derivative * gr_sums[i]; // локальный градиент скрытого слоя
+
+                for (int j = 0; j < numofprevneurons; j++)
+                {
+                    double dw = learningrate * delta * neuron.Inputs[j] + momentum * lastdeltaweights[i, j + 1];
+                    neuron.Weights[j + 1] += dw;
+                    lastdeltaweights[i, j + 1] = dw;
+
+                    gr_sum[j] += delta * neuron.Weights[j + 1]; // градиент для следующего предыдущего слоя
+                }
+
+                // смещение (bias)
+                double dw0 = learningrate * delta + momentum * lastdeltaweights[i, 0];
+                neuron.Weights[0] += dw0;
+                lastdeltaweights[i, 0] = dw0;
+            }
+
             return gr_sum;
         }
+
     }
 }
+

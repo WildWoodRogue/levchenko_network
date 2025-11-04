@@ -16,8 +16,8 @@ namespace PI_32_2_konevtsov.NeuroNet
         private double a = 0.01d;
 
         // свойства
-        private double[] Weights { get => weights; set => weights = value; }
-        private double[] Inputs { get => inputs; set => inputs = value; }
+        public double[] Weights { get => weights; set => weights = value; }
+        public double[] Inputs { get => inputs; set => inputs = value; }
         public double Output { get => output; }
         public double Derivative { get => derivative; }
 
