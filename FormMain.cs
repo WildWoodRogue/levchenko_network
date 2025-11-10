@@ -62,6 +62,11 @@ namespace PI_32_2_konevtsov
         private void buttonTrain_Click(object sender, EventArgs e)
         {
             network.Train(network);
+
+            for (int i = 0; i < network.e_error_avr.Length; i++)
+            {
+                chart_Eavr.Series[0].Points.AddY(network.e_error_avr[i]);
+            }
             MessageBox.Show("Обучение успешно завершено.","информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }

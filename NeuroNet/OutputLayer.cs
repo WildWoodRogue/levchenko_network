@@ -23,32 +23,31 @@ namespace PI_32_2_konevtsov.NeuroNet
         // обратный проход
         public override double[] BackwardPass(double[] errors)
         {
-            double[] gr_sum = new double[numofprevneurons]; // для предыдущего слоя
+            double[] gr_sum = new double[numofprevneurons+1]; 
 
-            for (int i = 0; i < neurons.Length; i++)
+            //вычисление градиентных сумм выходного слоя
+            for(int j=0; j < numofprevneurons + 1; j++)
             {
-                Neuron neuron = neurons[i];
+                double sum = 0;
+                for (int k =0; k<numofneurons; k++) 
+                    sum += neurons[k].Weights[j] *errors[k];
 
-                // softmax + cross-entropy: производная = output - target
-                double delta = errors[i]; // уже передаётся как (desired - actual)
-
-                // корректировка весов с учетом learning rate и momentum
-                for (int j = 0; j < numofprevneurons; j++)
-                {
-                    double dw = learningrate * delta * neuron.Inputs[j] + momentum * lastdeltaweights[i, j + 1];
-                    neuron.Weights[j + 1] += dw;
-                    lastdeltaweights[i, j + 1] = dw;
-
-                    gr_sum[j] += delta * neuron.Weights[j + 1]; // накопление градиента для предыдущего слоя
-                }
-
-                // смещение (bias)
-                double dw0 = learningrate * delta + momentum * lastdeltaweights[i, 0];
-                neuron.Weights[0] += dw0;
-                lastdeltaweights[i, 0] = dw0;
+                gr_sum[j] = sum;
             }
 
-            return gr_sum; // передаём градиенты для предыдущего слоя
+            for (int i=0;i<numofneurons;i++) //цикл коррекции синаптических весов
+                for (int n=0; n < numofneurons + 1; n++)
+                {
+                    double deltaw;
+                    if (n==0) //если порог
+                        deltaw = momentum * lastdeltaweights[i,0] + learningrate * errors[i];
+                    else
+                        deltaw = momentum * lastdeltaweights[i,n] + learningrate * neurons[i].Inputs[n-1] * errors[i];
+
+                    lastdeltaweights[i,n] = deltaw;
+                    neurons[i].Weights[n] += deltaw; //коррекция весов 
+                }
+            return gr_sum; 
         }
 
 

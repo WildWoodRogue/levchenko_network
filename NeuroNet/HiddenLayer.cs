@@ -22,26 +22,30 @@ namespace PI_32_2_konevtsov.NeuroNet
 
             double[] gr_sum = new double[numofprevneurons];
 
-            for (int i = 0; i < neurons.Length; i++)
-            {
-                Neuron neuron = neurons[i];
-                double delta = neuron.Derivative * gr_sums[i]; // локальный градиент скрытого слоя
-
-                for (int j = 0; j < numofprevneurons; j++)
+            for (int j=0; j < numofprevneurons; j++) // цикл вычисление градиентной суммы  суммы j-го нейрона
+            {                                        
+                double sum = 0;
+                for (int k =0; k< numofprevneurons; k++)
                 {
-                    double dw = learningrate * delta * neuron.Inputs[j] + momentum * lastdeltaweights[i, j + 1];
-                    neuron.Weights[j + 1] += dw;
-                    lastdeltaweights[i, j + 1] = dw;
-
-                    gr_sum[j] += delta * neuron.Weights[j + 1]; // градиент для следующего предыдущего слоя
+                    sum += neurons[k].Weights[j] * neurons[k].Derivative * gr_sums[k]; // через градиентные суммы и производную
                 }
+                gr_sum[j] = sum;  
 
-                // смещение (bias)
-                double dw0 = learningrate * delta + momentum * lastdeltaweights[i, 0];
-                neuron.Weights[0] += dw0;
-                lastdeltaweights[i, 0] = dw0;
+
             }
-
+            for (int i =0; i< numofneurons; i++) // цикл коррекции синаптических весов
+            {
+                for (int n=0; n< numofprevneurons + 1; n++)
+                {
+                    double deltaw;
+                    if (n==0) // если порог
+                        deltaw = momentum * lastdeltaweights[i,0] + learningrate * neurons[i].Derivative * gr_sum[i];
+                    else
+                        deltaw = momentum * lastdeltaweights[i,n] + learningrate * neurons[i].Inputs[n - 1] * neurons[i].Derivative * gr_sums[i]; 
+                    lastdeltaweights[i,n] = deltaw;
+                    neurons[i].Weights[n] += deltaw; // коррекция весов
+                }
+            }
             return gr_sum;
         }
 

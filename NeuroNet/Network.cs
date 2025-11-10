@@ -11,7 +11,7 @@ namespace PI_32_2_konevtsov.NeuroNet
         private OutputLayer output_layer = new OutputLayer(10, 31, NeuronType.Output, nameof(output_layer));
 
         private double[] fact = new double[10];
-        private double[] e_error_avr; 
+        public double[] e_error_avr; 
         // свойства 
         public double[] Fact { get => fact; }  // массив фактического выхода сети 
          // сред значение энергии ошибки эпохи обучения
