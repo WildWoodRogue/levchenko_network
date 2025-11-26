@@ -73,40 +73,39 @@ namespace Neyro.NeyroNet
 
         public void Test(Network net)
         {
-            net.inputLayer = new InputLayer(NetworkMode.Test); // инициализация входного слоя для формирования множества тестовых образов
-            int epoches = 3; // количество эпох тестирования            
-            double tmpSumError;     // временная переменная суммы ошибок
-            double[] errors;        // вектор (массив) сигнала ошибки выходного слоя
-
+            net.inputLayer = new InputLayer(NetworkMode.Test); 
+            int epoches = 3;           
+            double tmpSumError;     
+            double[] errors;        
             e_error_avr = new double[epoches];
-            for (int k = 0; k < epoches; k++) // перебор эпох тестирования
+            for (int k = 0; k < epoches; k++) 
             {
-                e_error_avr[k] = 0;  // вначале каждой эпохи обучения значение средней энергии ошибки эпохи обнуляется
-                net.inputLayer.Shuffling_Array_Rows(net.inputLayer.Testset); //перетасовка тестовой выборки методом Фишера-Йетса
+                e_error_avr[k] = 0;  
+                net.inputLayer.Shuffling_Array_Rows(net.inputLayer.Testset); 
                 for (int i = 0; i < net.inputLayer.Testset.GetLength(0); i++)
                 {
                     double[] tmpTest = new double[15];
                     for (int j = 0; j < tmpTest.Length; j++)
                         tmpTest[j] = net.inputLayer.Testset[i, j + 1];
 
-                    //прямой проход
+                    
                     ForwardPass(net, tmpTest);
 
-                    //вычисление ошибки по итерации
-                    tmpSumError = 0; // для каждого обучающего образа среднее значение ошибки этого образа обнуляется 
-                    errors = new double[net.fact.Length];   // переопределение массива сигнала ошибки выходного слоя
+                    
+                    tmpSumError = 0; 
+                    errors = new double[net.fact.Length];  
                     for (int x = 0; x < errors.Length; x++)
                     {
-                        if (x == net.inputLayer.Testset[i, 0]) // если номер выходного нейрона совпадает с желаемым откликом
+                        if (x == net.inputLayer.Testset[i, 0]) 
                             errors[x] = 1.0 - net.fact[x];
                         else
-                            errors[x] = -net.fact[x]; // errors[x] = 0.0 - net.fact[x];
+                            errors[x] = -net.fact[x]; 
 
-                        tmpSumError += errors[x] * errors[x] / 2; // энергия ошибки 0.5*err^2
+                        tmpSumError += errors[x] * errors[x] / 2; 
                     }
-                    e_error_avr[k] += tmpSumError / errors.Length;   // суммарное значение энергии ошибки по всем нейронам выходного слоя для i-ого обучающего образа
+                    e_error_avr[k] += tmpSumError / errors.Length;   
                 }
-                e_error_avr[k] /= net.inputLayer.Testset.GetLength(0); // среднее значение энергии ошибки k-ой эпохи
+                e_error_avr[k] /= net.inputLayer.Testset.GetLength(0); 
             }
             net.inputLayer = null; // обнуление входного слоя
         }
