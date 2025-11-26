@@ -3,10 +3,14 @@ namespace Neyro.NeyroNet
 {
     class Network
     {
+        const int firstLayer = 15;
+        const int secondLayer = 70;
+        const int thirdLayer = 31;
+        const int fourthLayer = 10;
         private InputLayer inputLayer = null;
-        private HiddenLayer hidden_layer1 = new HiddenLayer(70, 15, NeuronType.Hidden, nameof(hidden_layer1));
-        private HiddenLayer hidden_layer2 = new HiddenLayer(31, 70, NeuronType.Hidden, nameof(hidden_layer2));
-        private OutputLayer output_layer = new OutputLayer(10, 31, NeuronType.Output, nameof(output_layer));
+        private HiddenLayer hidden_layer1 = new HiddenLayer(secondLayer, firstLayer, NeuronType.Hidden, nameof(hidden_layer1));
+        private HiddenLayer hidden_layer2 = new HiddenLayer(thirdLayer, secondLayer, NeuronType.Hidden, nameof(hidden_layer2));
+        private OutputLayer output_layer = new OutputLayer(fourthLayer, thirdLayer, NeuronType.Output, nameof(output_layer));
         
         private double[] fact = new double[10];
         private double[] e_error_avr;
