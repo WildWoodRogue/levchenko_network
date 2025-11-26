@@ -21,7 +21,7 @@
             {
                 double sum = 0;
                 for (int k = 0; k < numofneurons; k++)
-                    sum += neurons[k].Weights[j+1] * neurons[k].Derivative * gr_sums[k];
+                    sum += neurons[k].Weights[j] * neurons[k].Derivative * gr_sums[k];
                 gr_sum[j] = sum;
             }
             for (int i = 0; i < numofneurons; i++)

@@ -1,12 +1,13 @@
 ﻿using System;
 using System.IO;
+using System.Windows.Forms;
 
 namespace Neyro.NeyroNet
 {
     class InputLayer
     {
         private double[,] trainset;//100 изобржений в обуч выборке
-        private double[,] testset;// 10 изщбраж в тест выборке
+        private double[,] testset;// 10 изображ в тест выборке
 
         public double[,] Trainset { get => trainset; }
         public double[,] Testset { get => testset; }

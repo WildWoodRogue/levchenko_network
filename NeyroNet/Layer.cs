@@ -15,7 +15,7 @@ namespace Neyro.NeyroNet
         protected int numofneurons;
         protected int numofprevneurons;
         protected const double learningrate = 0.5; //0.5
-        protected const double momentum = 0.2d;  //0.2
+        protected const double momentum = 0.23d;  //0.2
         protected double[,] lastdeltaweights;
         protected Neuron[] neurons;
 
