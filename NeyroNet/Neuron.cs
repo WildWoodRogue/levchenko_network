@@ -14,7 +14,7 @@ namespace Neyro.NeyroNet
         private NeuronType type;
         private double[] weights;
         private double[] inputs;
-        private double output;
+        public double output;
         private double derivative;//производная
 
         //константы для функции активации

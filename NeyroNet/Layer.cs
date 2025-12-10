@@ -19,6 +19,9 @@ namespace Neyro.NeyroNet
         protected double[,] lastdeltaweights;
         protected Neuron[] neurons;
 
+        protected double dropoutRate = 0.0; // 0.0 = без Dropout
+        protected bool[] dropoutMask;
+
         public Neuron[] Neurons { get => neurons; set => neurons = value; }
 
         public double[] Data
@@ -27,7 +30,10 @@ namespace Neyro.NeyroNet
             {
                 for (int i = 0; i < numofneurons; i++)
                 {
-                    Neurons[i].Activator(value);
+                    if (dropoutMask == null || dropoutMask[i])
+                        Neurons[i].Activator(value);
+                    else
+                        Neurons[i].output = 0; // нейрон "выключен"
                 }
             }
         }
@@ -67,7 +73,18 @@ namespace Neyro.NeyroNet
         // 1 - все синоптические веса должны быть случайными величинами
         // 2 - для каждого нейрона мат. ожидание случайных величин должно равняться 0
         // 3 - среднеквадратическое отклонение должно равняться 1
+        protected void ApplyDropout()
+        {
+            if (dropoutRate <= 0) return; // если dropout не нужен, ничего не делаем
 
+            Random rand = new Random();
+            dropoutMask = new bool[numofneurons];
+
+            for (int i = 0; i < numofneurons; i++)
+            {
+                dropoutMask[i] = rand.NextDouble() > dropoutRate;
+            }
+        }
 
         public double[,] WeightInitialize(MemoryMode mm, string path)
         {

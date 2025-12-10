@@ -5,18 +5,21 @@ namespace Neyro.NeyroNet
 {
     class OutputLayer : Layer
     {
-        public OutputLayer(int non, int nonp, NeuronType nt, string type) :
+        public OutputLayer(int non, int nonp, NeuronType nt, string type, double dropout = 0.0) :
             base(non, nonp, nt, type)
-        { }
+        { dropoutRate = dropout; }
 
         public override void Recognize(Network net, Layer nextLayer)
         {
+            //ApplyDropout();
             double e_sum = 0;
             for (int i = 0; i < neurons.Length; i++)
-                e_sum += neurons[i].Output;
+                //if (dropoutMask[i])
+                    e_sum += neurons[i].Output;
 
             for (int i = 0; i < neurons.Length; i++)
                 net.Fact[i] = neurons[i].Output / e_sum;
+            //net.Fact[i] = (dropoutMask[i] ? neurons[i].Output / (1 - dropoutRate) : 0) / e_sum;
         }
 
         public override double[] BackwardPass(double[] errors)
@@ -26,10 +29,13 @@ namespace Neyro.NeyroNet
             {
                 double sum = 0;
                 for (int k = 0; k < numofneurons; k++)
-                    sum += neurons[k].Weights[j] * errors[k];
+                    if (dropoutMask == null || dropoutMask[k])
+                        sum += neurons[k].Weights[j] * errors[k];
                 gr_sum[j] = sum;
             }
             for (int i = 0; i < numofneurons; i++)
+            {
+                if (dropoutMask != null && !dropoutMask[i]) continue;
                 for (int n = 0; n < numofprevneurons + 1; n++)
                 {
                     double deltaw;
@@ -40,6 +46,7 @@ namespace Neyro.NeyroNet
                     lastdeltaweights[i, n] = deltaw;
                     neurons[i].Weights[n] += deltaw;//korecti9 wesov
                 }
+            }
             return gr_sum;
 
         }

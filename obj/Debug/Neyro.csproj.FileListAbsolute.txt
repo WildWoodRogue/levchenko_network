@@ -30,3 +30,14 @@ C:\Users\ciretrus\Desktop\levchenko_network-workingCode\levchenko_network-workin
 C:\Users\ciretrus\Desktop\levchenko_network-workingCode\levchenko_network-workingCode\obj\Debug\Neyro.csproj.CoreCompileInputs.cache
 C:\Users\ciretrus\Desktop\levchenko_network-workingCode\levchenko_network-workingCode\obj\Debug\Neyro.exe
 C:\Users\ciretrus\Desktop\levchenko_network-workingCode\levchenko_network-workingCode\obj\Debug\Neyro.pdb
+C:\Users\QWW\Desktop\levchenko_network\bin\Debug\Neyro.exe.config
+C:\Users\QWW\Desktop\levchenko_network\bin\Debug\Neyro.exe
+C:\Users\QWW\Desktop\levchenko_network\bin\Debug\Neyro.pdb
+C:\Users\QWW\Desktop\levchenko_network\obj\Debug\Neyro.csproj.AssemblyReference.cache
+C:\Users\QWW\Desktop\levchenko_network\obj\Debug\Neyro.exe.config
+C:\Users\QWW\Desktop\levchenko_network\obj\Debug\Neyro.Form1.resources
+C:\Users\QWW\Desktop\levchenko_network\obj\Debug\Neyro.Properties.Resources.resources
+C:\Users\QWW\Desktop\levchenko_network\obj\Debug\Neyro.csproj.GenerateResource.cache
+C:\Users\QWW\Desktop\levchenko_network\obj\Debug\Neyro.csproj.CoreCompileInputs.cache
+C:\Users\QWW\Desktop\levchenko_network\obj\Debug\Neyro.exe
+C:\Users\QWW\Desktop\levchenko_network\obj\Debug\Neyro.pdb
